@@ -1,6 +1,6 @@
 from tkinter import *
 from PIL import Image, ImageTk
-
+from tkinter import messagebox
 
 
 
@@ -9,13 +9,17 @@ def save_password():
     email = email_input_text.get()
     password = password_input_text.get()
     if len(website_name) == 0 or len(email) == 0 or len(password) == 0:
-        print("You do not save, if empty field!!!")
+        messagebox.showerror(title="Ops!!!!",message="You do not save, if empty field!!!")
+
     else:
-        with open("password-data.text", "a") as data_file:
-            
-            data_file.write(f"{website_name} | {email} | {password}\n")
-            website_name_input_text.delete(0, END)
-            password_input_text.delete(0,END)
+        is_okay = messagebox.askokcancel(title="Check Info", message=f"Before Save Please Check All The Info: \n Platform Name: {website_name} \n Email: {email} \n Password: {password}")
+
+        if is_okay :
+             with open("password-data.text", "a") as data_file:       
+                data_file.write(f"{website_name} | {email} | {password}\n")
+                website_name_input_text.delete(0, END)
+                password_input_text.delete(0,END)
+       
     
 
 window = Tk()
