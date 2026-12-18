@@ -1,6 +1,23 @@
 from tkinter import *
 from PIL import Image, ImageTk
 
+
+
+
+def save_password():
+    website_name = website_name_input_text.get()
+    email = email_input_text.get()
+    password = password_input_text.get()
+    if len(website_name) == 0 or len(email) == 0 or len(password) == 0:
+        print("You do not save, if empty field!!!")
+    else:
+        with open("password-data.text", "a") as data_file:
+            
+            data_file.write(f"{website_name} | {email} | {password}\n")
+            website_name_input_text.delete(0, END)
+            password_input_text.delete(0,END)
+    
+
 window = Tk()
 window.title("Password Manager")
 window.config(padx=50, pady=50)
@@ -13,7 +30,7 @@ canvas.create_image(100, 100, image=logoPath)
 canvas.grid(column=1,row=0)
 
 
-website_name_text = Label(text="Name: ")
+website_name_text = Label(text="Website Name: ")
 website_name_text.config(pady=5)
 website_name_text.grid(column=0, row=1)
 
@@ -36,6 +53,7 @@ website_name_input_text.grid(column=1, row=1, columnspan=2)
 
 email_input_text = Entry(width=35)
 email_input_text.grid(column=1, row=2, columnspan=2)
+email_input_text.insert(0,"test@gmail.com")
 
 
 
@@ -50,7 +68,7 @@ generate_password_button.grid(column=2, row=3)
 
 
 
-add_button = Button(text="Add", width=35)
+add_button = Button(text="Add", width=35 , command=save_password)
 # add_button.config(pady=5)
 add_button.grid(row=4, column=1, columnspan=2)
 
