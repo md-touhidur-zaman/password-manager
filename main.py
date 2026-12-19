@@ -2,7 +2,34 @@ from tkinter import *
 from PIL import Image, ImageTk
 from tkinter import messagebox
 
+import random
 
+
+
+
+
+letters = list("abcdefghijklmnopqrstuvwxyz")
+numbers = list("0123456789")
+symbols = ["!", "@", "#", "$", "%", "^", "&", "*", "~"]
+
+
+
+def generate_password():
+    password_input_text.delete(0, END)
+    password_list = (
+        [random.choice(letters) for _ in range(4)]
+        + [random.choice(numbers) for _ in range(2)]
+        + [random.choice(symbols) for _ in range(2)]
+    )
+
+    random.shuffle(password_list)
+
+    password = "".join(password_list)
+
+    password_input_text.insert(0, password)
+
+
+    
 
 def save_password():
     website_name = website_name_input_text.get()
@@ -65,7 +92,7 @@ password_input_text = Entry(width=17)
 password_input_text.grid(column=1, row=3)
 
 
-generate_password_button = Button(text="Generate Password", width=17)
+generate_password_button = Button(text="Generate Password", width=17 , command=generate_password)
 # generate_password_button.config(pady=5)
 generate_password_button.grid(column=2, row=3)
 
