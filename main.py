@@ -1,9 +1,8 @@
 from tkinter import *
 from PIL import Image, ImageTk
 from tkinter import messagebox
-
 import random
-
+import json
 
 
 
@@ -35,6 +34,14 @@ def save_password():
     website_name = website_name_input_text.get()
     email = email_input_text.get()
     password = password_input_text.get()
+
+    new_data = {
+        website_name : {
+            "email":  email,
+            "password": password
+        }
+    }
+
     if len(website_name) == 0 or len(email) == 0 or len(password) == 0:
         messagebox.showerror(title="Ops!!!!",message="You do not save, if empty field!!!")
 
@@ -42,10 +49,27 @@ def save_password():
         is_okay = messagebox.askokcancel(title="Check Info", message=f"Before Save Please Check All The Info: \n Platform Name: {website_name} \n Email: {email} \n Password: {password}")
 
         if is_okay :
-             with open("password-data.text", "a") as data_file:       
-                data_file.write(f"{website_name} | {email} | {password}\n")
+
+            try:
+                with open("data.json", "r") as data_file:
+                    data = json.load(data_file)
+                    
+                    
+            except FileNotFoundError:
+                with open("data.json", "w") as data_file:
+                    json.dump(new_data, data_file, indent=4)
+            else:
+
+                data.update(new_data)
+                with open("data.json", "w") as data_file:
+                    json.dump(data, data_file, indent=4)
+
+            finally:
                 website_name_input_text.delete(0, END)
                 password_input_text.delete(0,END)
+                
+
+               
        
     
 
